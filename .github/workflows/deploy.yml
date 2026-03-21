@@ -1,19 +1,17 @@
-name: DevOps pipeline
+name: DevOps Pipeline
 
-on:  
-    push:
-           branches:
-                 -main 
-
-
+on:
+  push:
+    branches:
+      - main
 
 jobs:
-    build:
-           runs-on: ubuntu-latest
-           steps:
-             -name: Checkout code 
-               uses: actions.checkout@v3
+  build:
+    runs-on: ubuntu-latest
 
-             -name: Build Docker Image 
-                run: docker build -t my-app .
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
 
+      - name: Build Docker Image
+        run: docker build -t my-app .
